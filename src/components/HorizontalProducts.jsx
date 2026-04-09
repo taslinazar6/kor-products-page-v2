@@ -187,7 +187,7 @@ const s = {
     height: `${CARD_HEIGHT}px`,
     background: '#000000',
     borderRadius: '24px',
-    border: '1px solid rgba(255,255,255,0.2)',
+    border: '2px solid rgba(255,255,255,0.2)',
     display: 'flex',
     alignItems: 'center',
     overflow: 'hidden',
@@ -213,7 +213,7 @@ const s = {
     flexDirection: 'column',
     alignItems: 'flex-start',
     gap: '28px',
-    marginLeft: '100px',
+    marginLeft: '220px',
   },
   title: {
     fontFamily: "'Reckless', Georgia, serif",
