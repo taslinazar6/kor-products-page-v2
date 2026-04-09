@@ -163,7 +163,7 @@ export default function HorizontalProducts() {
   )
 }
 
-const CARD_WIDTH = 1400
+const CARD_WIDTH = 1750
 const CARD_HEIGHT = 1050
 
 const s = {
