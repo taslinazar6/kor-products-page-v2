@@ -1,11 +1,11 @@
 import { useEffect } from 'react'
 
 const SPLINES = [
-  { url: 'https://prod.spline.design/c84Z3m-kBEqd3SWl/scene.splinecode', style: { transform: 'translateX(80px) translateY(40px) scale(0.528)', transformOrigin: 'top left' } },
-  { url: 'https://prod.spline.design/hUbP43Beg-TBSclU/scene.splinecode',  style: { transform: 'translateX(60px) translateY(0px) scale(0.633)',  transformOrigin: 'top left' } },
-  { url: 'https://prod.spline.design/QvgehZk3Vlbk8Jun/scene.splinecode',  style: { transform: 'translateX(65px) translateY(15px) scale(0.597)', transformOrigin: 'top left' } },
-  { url: 'https://prod.spline.design/oWLpmQ0cLqxcJg8U/scene.splinecode',  style: { transform: 'translateX(65px) translateY(35px) scale(0.563)', transformOrigin: 'top left' } },
-  { url: 'https://prod.spline.design/tQbJ32j-lpdah1ip/scene.splinecode',  style: { transform: 'translateX(70px) translateY(25px) scale(0.563)', transformOrigin: 'top left' } },
+  { url: 'https://prod.spline.design/hUbP43Beg-TBSclU/scene.splinecode',  style: { transform: 'translateX(50px) translateY(20px) scale(0.633)',  transformOrigin: 'top left' } },
+  { url: 'https://prod.spline.design/c84Z3m-kBEqd3SWl/scene.splinecode', style: { transform: 'translateX(40px) translateY(50px) scale(0.528)', transformOrigin: 'top left' } },
+  { url: 'https://prod.spline.design/QvgehZk3Vlbk8Jun/scene.splinecode',  style: { transform: 'translateX(45px) translateY(30px) scale(0.597)', transformOrigin: 'top left' } },
+  { url: 'https://prod.spline.design/oWLpmQ0cLqxcJg8U/scene.splinecode',  style: { transform: 'translateX(45px) translateY(50px) scale(0.563)', transformOrigin: 'top left' } },
+  { url: 'https://prod.spline.design/tQbJ32j-lpdah1ip/scene.splinecode',  style: { transform: 'translateX(50px) translateY(40px) scale(0.563)', transformOrigin: 'top left' } },
 ]
 
 export default function ProductsHero() {
@@ -98,8 +98,8 @@ const s = {
     marginTop: '80px',
   },
   splineBox: {
-    width: '300px',
-    height: '300px',
+    width: '340px',
+    height: '360px',
     overflow: 'hidden',
     position: 'relative',
     flexShrink: 0,
