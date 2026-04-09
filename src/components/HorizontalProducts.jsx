@@ -22,8 +22,8 @@ const PRODUCTS = [
     sub: 'Lorem ipsum dolor sit amet, consectetur adipiscing. Sed do eiusmod tempor incididunt ut labore et dolore.',
     url: 'https://prod.spline.design/Wc83wCvI1X9o4iw9/scene.splinecode',
     animKey: 'vrsns',
-    splineFrom: 'translateX(890px) translateY(375px) scale(1.3464)',
-    splineTo:   'translateX(390px) translateY(375px) scale(1.3464)',
+    splineFrom: 'translateX(890px) translateY(375px) scale(1.4810)',
+    splineTo:   'translateX(390px) translateY(375px) scale(1.4810)',
   },
   {
     title: 'KOR Hubs',
