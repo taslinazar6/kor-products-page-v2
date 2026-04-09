@@ -96,6 +96,7 @@ const s = {
     justifyContent: 'center',
     gap: '0px',
     marginTop: '80px',
+    transform: 'translateX(-30px)',
   },
   splineBox: {
     width: '340px',
