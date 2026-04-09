@@ -123,20 +123,45 @@ export default function HorizontalProducts() {
   useEffect(() => {
     const el = scrollRef.current
     if (!el) return
-    let isScrolling = false
+    let locked = false
+    let accDelta = 0
+    let timer = null
 
     const onWheel = (e) => {
       e.preventDefault()
-      if (isScrolling) return
-      isScrolling = true
+      if (locked) return
 
-      const cardWidth = CARD_WIDTH + 32 // card + gap
-      const direction = e.deltaY > 0 || e.deltaX > 0 ? 1 : -1
-      const target = el.scrollLeft + direction * cardWidth
+      accDelta += e.deltaY + e.deltaX
+      clearTimeout(timer)
 
-      el.scrollTo({ left: target, behavior: 'smooth' })
+      timer = setTimeout(() => {
+        if (Math.abs(accDelta) < 5) { accDelta = 0; return }
 
-      setTimeout(() => { isScrolling = false }, 700)
+        locked = true
+        const cardWidth = CARD_WIDTH + 32
+        const direction = accDelta > 0 ? 1 : -1
+        const currentIndex = Math.round(el.scrollLeft / cardWidth)
+        const targetIndex = Math.max(0, Math.min(PRODUCTS.length - 1, currentIndex + direction))
+        const targetLeft = targetIndex * cardWidth
+        accDelta = 0
+
+        // Custom eased scroll
+        const startLeft = el.scrollLeft
+        const distance = targetLeft - startLeft
+        const duration = 900
+        const startTime = performance.now()
+
+        const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+
+        const animate = (now) => {
+          const elapsed = now - startTime
+          const progress = Math.min(elapsed / duration, 1)
+          el.scrollLeft = startLeft + distance * easeInOutCubic(progress)
+          if (progress < 1) requestAnimationFrame(animate)
+          else { el.scrollLeft = targetLeft; locked = false }
+        }
+        requestAnimationFrame(animate)
+      }, 30)
     }
 
     const onScroll = () => {
