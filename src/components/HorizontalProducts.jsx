@@ -43,7 +43,7 @@ const PRODUCTS = [
   },
 ]
 
-function ProductCard({ product }) {
+function ProductCard({ product, scrollRoot }) {
   const [hovered, setHovered] = useState(false)
   const [visible, setVisible] = useState(false)
   const cardRef = useRef(null)
@@ -53,11 +53,11 @@ function ProductCard({ product }) {
     if (!el) return
     const observer = new IntersectionObserver(
       ([entry]) => { if (entry.isIntersecting) setVisible(true) },
-      { threshold: 0.3 }
+      { root: scrollRoot?.current ?? null, threshold: 0.3 }
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [])
+  }, [scrollRoot])
 
   const titleChars = product.title.split('').map((char, i) => (
     <span
@@ -118,10 +118,8 @@ function ProductCard({ product }) {
             display: 'block',
             pointerEvents: 'none',
             transformOrigin: 'center center',
-            transform: visible ? undefined : product.splineFrom,
-            animation: visible
-              ? `splineSlide_${product.animKey} 2.5s cubic-bezier(0.22,1,0.36,1) forwards`
-              : 'none',
+            animation: `splineSlide_${product.animKey} 2.5s cubic-bezier(0.22,1,0.36,1) both`,
+            animationPlayState: visible ? 'running' : 'paused',
           }}
         />
       </div>
@@ -240,7 +238,7 @@ export default function HorizontalProducts() {
     <section style={s.section}>
       <div ref={scrollRef} className="horiz-scroll" style={s.scrollTrack}>
         {PRODUCTS.map((p) => (
-          <ProductCard key={p.title} product={p} />
+          <ProductCard key={p.title} product={p} scrollRoot={scrollRef} />
         ))}
       </div>
 
