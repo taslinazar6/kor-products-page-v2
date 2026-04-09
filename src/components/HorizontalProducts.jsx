@@ -5,31 +5,31 @@ const PRODUCTS = [
     title: 'Pacer',
     sub: 'Lorem ipsum dolor sit amet, consectetur adipiscing. Sed do eiusmod tempor incididunt ut labore et dolore.',
     url: 'https://prod.spline.design/43c6ekqM4s4vL15H/scene.splinecode',
-    splineStyle: { transform: 'translateX(180px) translateY(380px) scale(1.4256)', transformOrigin: 'center center' },
+    splineStyle: { transform: 'translateX(230px) translateY(380px) scale(1.4256)', transformOrigin: 'center center' },
   },
   {
     title: 'Korus',
     sub: 'Lorem ipsum dolor sit amet, consectetur adipiscing. Sed do eiusmod tempor incididunt ut labore et dolore.',
     url: 'https://prod.spline.design/c84Z3m-kBEqd3SWl/scene.splinecode',
-    splineStyle: { transform: 'translateX(180px) translateY(370px) scale(1.3464)', transformOrigin: 'center center' },
+    splineStyle: { transform: 'translateX(230px) translateY(370px) scale(1.3464)', transformOrigin: 'center center' },
   },
   {
     title: 'VRSNS',
     sub: 'Lorem ipsum dolor sit amet, consectetur adipiscing. Sed do eiusmod tempor incididunt ut labore et dolore.',
     url: 'https://prod.spline.design/Wc83wCvI1X9o4iw9/scene.splinecode',
-    splineStyle: { transform: 'translateX(270px) translateY(375px) scale(1.3464)', transformOrigin: 'center center' },
+    splineStyle: { transform: 'translateX(320px) translateY(375px) scale(1.3464)', transformOrigin: 'center center' },
   },
   {
     title: 'KOR Hubs',
     sub: 'Lorem ipsum dolor sit amet, consectetur adipiscing. Sed do eiusmod tempor incididunt ut labore et dolore.',
     url: 'https://prod.spline.design/oWLpmQ0cLqxcJg8U/scene.splinecode',
-    splineStyle: { transform: 'translateX(280px) translateY(415px) scale(1.3936)', transformOrigin: 'center center' },
+    splineStyle: { transform: 'translateX(330px) translateY(415px) scale(1.3936)', transformOrigin: 'center center' },
   },
   {
     title: 'Streamline',
     sub: 'Lorem ipsum dolor sit amet, consectetur adipiscing. Sed do eiusmod tempor incididunt ut labore et dolore.',
     url: 'https://prod.spline.design/5Z3kPX6GHc5DIwpe/scene.splinecode',
-    splineStyle: { transform: 'translateX(270px) translateY(420px) scale(1.584)', transformOrigin: 'center center' },
+    splineStyle: { transform: 'translateX(320px) translateY(420px) scale(1.584)', transformOrigin: 'center center' },
   },
 ]
 
