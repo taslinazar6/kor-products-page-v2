@@ -5,31 +5,41 @@ const PRODUCTS = [
     title: 'Pacer',
     sub: 'Lorem ipsum dolor sit amet, consectetur adipiscing. Sed do eiusmod tempor incididunt ut labore et dolore.',
     url: 'https://prod.spline.design/43c6ekqM4s4vL15H/scene.splinecode',
-    splineStyle: { transform: 'translateX(300px) translateY(380px) scale(1.4256)', transformOrigin: 'center center' },
+    animKey: 'pacer',
+    splineFrom: 'translateX(800px) translateY(380px) scale(1.4256)',
+    splineTo:   'translateX(300px) translateY(380px) scale(1.4256)',
   },
   {
     title: 'Korus',
     sub: 'Lorem ipsum dolor sit amet, consectetur adipiscing. Sed do eiusmod tempor incididunt ut labore et dolore.',
     url: 'https://prod.spline.design/c84Z3m-kBEqd3SWl/scene.splinecode',
-    splineStyle: { transform: 'translateX(300px) translateY(370px) scale(1.3464)', transformOrigin: 'center center' },
+    animKey: 'korus',
+    splineFrom: 'translateX(800px) translateY(370px) scale(1.3464)',
+    splineTo:   'translateX(300px) translateY(370px) scale(1.3464)',
   },
   {
     title: 'VRSNS',
     sub: 'Lorem ipsum dolor sit amet, consectetur adipiscing. Sed do eiusmod tempor incididunt ut labore et dolore.',
     url: 'https://prod.spline.design/Wc83wCvI1X9o4iw9/scene.splinecode',
-    splineStyle: { transform: 'translateX(390px) translateY(375px) scale(1.3464)', transformOrigin: 'center center' },
+    animKey: 'vrsns',
+    splineFrom: 'translateX(890px) translateY(375px) scale(1.3464)',
+    splineTo:   'translateX(390px) translateY(375px) scale(1.3464)',
   },
   {
     title: 'KOR Hubs',
     sub: 'Lorem ipsum dolor sit amet, consectetur adipiscing. Sed do eiusmod tempor incididunt ut labore et dolore.',
     url: 'https://prod.spline.design/WeTvJkEPtbgHm2tP/scene.splinecode',
-    splineStyle: { transform: 'translateX(400px) translateY(415px) scale(1.3936)', transformOrigin: 'center center' },
+    animKey: 'korhubs',
+    splineFrom: 'translateX(900px) translateY(415px) scale(1.3936)',
+    splineTo:   'translateX(400px) translateY(415px) scale(1.3936)',
   },
   {
     title: 'Streamline',
     sub: 'Lorem ipsum dolor sit amet, consectetur adipiscing. Sed do eiusmod tempor incididunt ut labore et dolore.',
     url: 'https://prod.spline.design/5Z3kPX6GHc5DIwpe/scene.splinecode',
-    splineStyle: { transform: 'translateX(390px) translateY(420px) scale(1.584)', transformOrigin: 'center center' },
+    animKey: 'streamline',
+    splineFrom: 'translateX(890px) translateY(420px) scale(1.584)',
+    splineTo:   'translateX(390px) translateY(420px) scale(1.584)',
   },
 ]
 
@@ -107,7 +117,11 @@ function ProductCard({ product }) {
             height: '100%',
             display: 'block',
             pointerEvents: 'none',
-            ...product.splineStyle,
+            transformOrigin: 'center center',
+            transform: visible ? undefined : product.splineFrom,
+            animation: visible
+              ? `splineSlide_${product.animKey} 2.5s cubic-bezier(0.22,1,0.36,1) forwards`
+              : 'none',
           }}
         />
       </div>
@@ -183,6 +197,13 @@ export default function HorizontalProducts() {
     if (!document.querySelector('style[data-horiz-anim]')) {
       const style = document.createElement('style')
       style.setAttribute('data-horiz-anim', '1')
+      const slideKeyframes = PRODUCTS.map(p => `
+        @keyframes splineSlide_${p.animKey} {
+          from { transform: ${p.splineFrom}; }
+          to   { transform: ${p.splineTo}; }
+        }
+      `).join('\n')
+
       style.textContent = `
         @keyframes pacerFadeUp {
           from { opacity: 0; transform: translateY(18px); }
@@ -198,6 +219,7 @@ export default function HorizontalProducts() {
         }
         .horiz-scroll::-webkit-scrollbar { display: none; }
         .horiz-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+        ${slideKeyframes}
       `
       document.head.appendChild(style)
     }
