@@ -12,7 +12,7 @@ const PRODUCTS = [
   {
     title: 'Korus',
     sub: 'Lorem ipsum dolor sit amet, consectetur adipiscing. Sed do eiusmod tempor incididunt ut labore et dolore.',
-    url: 'https://prod.spline.design/c84Z3m-kBEqd3SWl/scene.splinecode',
+    url: 'https://prod.spline.design/nmDNs0Cw7d3EfssD/scene.splinecode',
     animKey: 'korus',
     splineFrom: 'translateX(800px) translateY(370px) scale(1.3464)',
     splineTo:   'translateX(300px) translateY(370px) scale(1.3464)',
