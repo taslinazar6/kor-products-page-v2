@@ -323,7 +323,7 @@ const s = {
     flexDirection: 'column',
     alignItems: 'flex-start',
     gap: '28px',
-    marginLeft: '220px',
+    marginLeft: '235px',
   },
   title: {
     fontFamily: "'Reckless', Georgia, serif",
