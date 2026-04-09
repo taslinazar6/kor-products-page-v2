@@ -257,7 +257,6 @@ const s = {
     flexDirection: 'row',
     gap: '32px',
     overflowX: 'auto',
-    scrollSnapType: 'x mandatory',
     paddingBottom: '20px',
   },
   dots: {
@@ -284,7 +283,6 @@ const s = {
     display: 'flex',
     alignItems: 'center',
     overflow: 'hidden',
-    scrollSnapAlign: 'start',
   },
   glow: {
     position: 'absolute',
