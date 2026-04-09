@@ -1,4 +1,24 @@
+import { useEffect } from 'react'
+
+const SPLINES = [
+  { url: 'https://prod.spline.design/c84Z3m-kBEqd3SWl/scene.splinecode', style: { transform: 'translateX(80px) translateY(40px) scale(0.528)', transformOrigin: 'top left' } },
+  { url: 'https://prod.spline.design/hUbP43Beg-TBSclU/scene.splinecode',  style: { transform: 'translateX(60px) translateY(0px) scale(0.633)',  transformOrigin: 'top left' } },
+  { url: 'https://prod.spline.design/QvgehZk3Vlbk8Jun/scene.splinecode',  style: { transform: 'translateX(65px) translateY(15px) scale(0.597)', transformOrigin: 'top left' } },
+  { url: 'https://prod.spline.design/oWLpmQ0cLqxcJg8U/scene.splinecode',  style: { transform: 'translateX(65px) translateY(35px) scale(0.563)', transformOrigin: 'top left' } },
+  { url: 'https://prod.spline.design/tQbJ32j-lpdah1ip/scene.splinecode',  style: { transform: 'translateX(70px) translateY(25px) scale(0.563)', transformOrigin: 'top left' } },
+]
+
 export default function ProductsHero() {
+  useEffect(() => {
+    if (!document.querySelector('script[data-spline-viewer]')) {
+      const s = document.createElement('script')
+      s.type = 'module'
+      s.src = 'https://unpkg.com/@splinetool/viewer@1.9.82/build/spline-viewer.js'
+      s.setAttribute('data-spline-viewer', '1')
+      document.head.appendChild(s)
+    }
+  }, [])
+
   return (
     <section style={s.section}>
       <div style={s.content}>
@@ -10,6 +30,26 @@ export default function ProductsHero() {
           Every one runs on KOR — shared infrastructure for AI, data, rights,<br />
           and distribution across the stack.
         </p>
+
+        {/* 5 Spline objects in a row */}
+        <div style={s.splineRow}>
+          {SPLINES.map((sp, i) => (
+            <div key={i} style={s.splineBox}>
+              <spline-viewer
+                url={sp.url}
+                background="#FFFFFF"
+                style={{
+                  display: 'block',
+                  width: '400px',
+                  height: '400px',
+                  pointerEvents: 'none',
+                  mixBlendMode: 'multiply',
+                  ...sp.style,
+                }}
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -48,5 +88,20 @@ const s = {
     color: '#080808',
     margin: '33.6px 0 0',
     fontWeight: 400,
+  },
+  splineRow: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '0px',
+    marginTop: '80px',
+  },
+  splineBox: {
+    width: '300px',
+    height: '300px',
+    overflow: 'hidden',
+    position: 'relative',
+    flexShrink: 0,
   },
 }
