@@ -22,7 +22,7 @@ const PRODUCTS = [
   {
     title: 'KOR Hubs',
     sub: 'Lorem ipsum dolor sit amet, consectetur adipiscing. Sed do eiusmod tempor incididunt ut labore et dolore.',
-    url: 'https://prod.spline.design/oWLpmQ0cLqxcJg8U/scene.splinecode',
+    url: 'https://prod.spline.design/WeTvJkEPtbgHm2tP/scene.splinecode',
     splineStyle: { transform: 'translateX(400px) translateY(415px) scale(1.3936)', transformOrigin: 'center center' },
   },
   {
