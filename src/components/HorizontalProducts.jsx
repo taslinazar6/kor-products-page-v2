@@ -30,8 +30,8 @@ const PRODUCTS = [
     sub: 'Lorem ipsum dolor sit amet, consectetur adipiscing. Sed do eiusmod tempor incididunt ut labore et dolore.',
     url: 'https://prod.spline.design/WeTvJkEPtbgHm2tP/scene.splinecode',
     animKey: 'korhubs',
-    splineFrom: 'translateX(900px) translateY(415px) scale(1.3936)',
-    splineTo:   'translateX(400px) translateY(415px) scale(1.3936)',
+    splineFrom: 'translateX(850px) translateY(415px) scale(1.3936)',
+    splineTo:   'translateX(350px) translateY(415px) scale(1.3936)',
   },
   {
     title: 'Streamline',
