@@ -1,38 +1,41 @@
-import './styles/kor.css'
-import KORNav from './components/KORNav'
-import KORHero from './components/KORHero'
-import KORStatement from './components/KORStatement'
+import { useEffect } from 'react'
+import './styles/global.css'
+import Nav from './components/Nav'
+import ProductsHero from './components/ProductsHero'
+import TechStack from './components/TechStack'
+import HorizontalProducts from './components/HorizontalProducts'
+import CTA from './components/CTA'
+import Footer from './components/Footer'
 
 export default function App() {
+  useEffect(() => {
+    const applyZoom = () => {
+      const w = window.innerWidth
+      let z
+      let heightFactor = 1
+      if (w <= 1100)      z = 0.44
+      else if (w <= 1280) z = 0.48
+      else if (w <= 1440) z = 0.52
+      else if (w <= 1536) { z = 0.775; heightFactor = 0.45 }
+      else if (w <= 1600) z = 0.55
+      else                z = 0.886
+      const actualZoom = z * 0.72
+      document.documentElement.style.zoom = actualZoom
+      document.documentElement.style.setProperty('--hero-height', `calc(100vh / ${actualZoom} * ${heightFactor})`)
+    }
+    applyZoom()
+    window.addEventListener('resize', applyZoom)
+    return () => window.removeEventListener('resize', applyZoom)
+  }, [])
+
   return (
-    <div className="kor-page">
-
-      <KORNav />
-      <KORHero />
-
-      <div className="kor-below-hero">
-        <KORStatement />
-
-        <div className="kor-stats">
-          <div className="kor-stat">
-            <div className="kor-stat-value">$<em>4.2</em>B+</div>
-            <div className="kor-stat-label">Addressable creator economy</div>
-          </div>
-          <div className="kor-stat">
-            <div className="kor-stat-value"><em>100</em>%</div>
-            <div className="kor-stat-label">On-chain rights provenance</div>
-          </div>
-          <div className="kor-stat">
-            <div className="kor-stat-value"><em>0</em></div>
-            <div className="kor-stat-label">Middlemen. Direct creator monetization</div>
-          </div>
-          <div className="kor-stat">
-            <div className="kor-stat-value">Real<em>-time</em></div>
-            <div className="kor-stat-label">Revenue share & attribution</div>
-          </div>
-        </div>
-      </div>
-
+    <div style={{ background: '#FFFFFF' }}>
+      <Nav />
+      <ProductsHero />
+      <TechStack />
+      <HorizontalProducts />
+      <CTA />
+      <Footer />
     </div>
   )
 }
