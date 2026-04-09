@@ -268,8 +268,7 @@ const CARD_HEIGHT = 1050
 const s = {
   section: {
     background: '#000000',
-    padding: '120px 100px',
-    overflow: 'hidden',
+    padding: '120px 0px',
   },
   scrollTrack: {
     display: 'flex',
@@ -277,6 +276,8 @@ const s = {
     gap: '32px',
     overflowX: 'auto',
     paddingBottom: '20px',
+    paddingLeft: '100px',
+    paddingRight: '100px',
   },
   dots: {
     display: 'flex',
