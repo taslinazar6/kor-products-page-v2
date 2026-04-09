@@ -109,24 +109,18 @@ function ProductCard({ product, scrollRoot }) {
 
       {/* Right — Spline */}
       <div style={s.right}>
-        <div style={{
-          width: '100%',
-          height: '100%',
-          transformOrigin: 'center center',
-          animation: `splineSlide_${product.animKey} 2.5s cubic-bezier(0.22,1,0.36,1) both`,
-          animationPlayState: visible ? 'running' : 'paused',
-        }}>
-          <spline-viewer
-            url={product.url}
-            background="transparent"
-            style={{
-              width: '100%',
-              height: '100%',
-              display: 'block',
-              pointerEvents: 'none',
-            }}
-          />
-        </div>
+        <spline-viewer
+          url={product.url}
+          background="transparent"
+          style={{
+            width: '100%',
+            height: '100%',
+            display: 'block',
+            pointerEvents: 'none',
+            transform: product.splineTo,
+            transformOrigin: 'center center',
+          }}
+        />
       </div>
     </div>
   )
