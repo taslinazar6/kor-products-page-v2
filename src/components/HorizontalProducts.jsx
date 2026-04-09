@@ -116,6 +116,43 @@ function ProductCard({ product }) {
 }
 
 export default function HorizontalProducts() {
+  const scrollRef = useRef(null)
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  // One scroll = one card, with ease
+  useEffect(() => {
+    const el = scrollRef.current
+    if (!el) return
+    let isScrolling = false
+
+    const onWheel = (e) => {
+      e.preventDefault()
+      if (isScrolling) return
+      isScrolling = true
+
+      const cardWidth = CARD_WIDTH + 32 // card + gap
+      const direction = e.deltaY > 0 || e.deltaX > 0 ? 1 : -1
+      const target = el.scrollLeft + direction * cardWidth
+
+      el.scrollTo({ left: target, behavior: 'smooth' })
+
+      setTimeout(() => { isScrolling = false }, 700)
+    }
+
+    const onScroll = () => {
+      const cardWidth = CARD_WIDTH + 32
+      const idx = Math.round(el.scrollLeft / cardWidth)
+      setActiveIndex(idx)
+    }
+
+    el.addEventListener('wheel', onWheel, { passive: false })
+    el.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      el.removeEventListener('wheel', onWheel)
+      el.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
   // Inject keyframes
   useEffect(() => {
     if (!document.querySelector('style[data-horiz-anim]')) {
@@ -154,9 +191,27 @@ export default function HorizontalProducts() {
 
   return (
     <section style={s.section}>
-      <div className="horiz-scroll" style={s.scrollTrack}>
+      <div ref={scrollRef} className="horiz-scroll" style={s.scrollTrack}>
         {PRODUCTS.map((p) => (
           <ProductCard key={p.title} product={p} />
+        ))}
+      </div>
+
+      {/* Scroll dots */}
+      <div style={s.dots}>
+        {PRODUCTS.map((_, i) => (
+          <div
+            key={i}
+            onClick={() => {
+              scrollRef.current?.scrollTo({ left: i * (CARD_WIDTH + 32), behavior: 'smooth' })
+              setActiveIndex(i)
+            }}
+            style={{
+              ...s.dot,
+              background: i === activeIndex ? '#FFFFFF' : 'rgba(255,255,255,0.3)',
+              width: i === activeIndex ? '24px' : '8px',
+            }}
+          />
         ))}
       </div>
     </section>
@@ -179,6 +234,19 @@ const s = {
     overflowX: 'auto',
     scrollSnapType: 'x mandatory',
     paddingBottom: '20px',
+  },
+  dots: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '8px',
+    marginTop: '32px',
+  },
+  dot: {
+    height: '8px',
+    borderRadius: '100px',
+    cursor: 'pointer',
+    transition: 'all 0.3s ease',
   },
   card: {
     position: 'relative',
